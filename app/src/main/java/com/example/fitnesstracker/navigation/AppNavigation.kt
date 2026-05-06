@@ -7,8 +7,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.fitnesstracker.data.FitnessRepository
 import com.example.fitnesstracker.ui.screens.HomeScreen
+import com.example.fitnesstracker.ui.screens.NutritionScreen
 import com.example.fitnesstracker.ui.screens.WeightScreen
 import com.example.fitnesstracker.ui.screens.WorkoutScreen
+import com.example.fitnesstracker.viewmodel.NutritionViewModel
 import com.example.fitnesstracker.viewmodel.WeightViewModel
 import com.example.fitnesstracker.viewmodel.WorkoutViewModel
 
@@ -22,6 +24,10 @@ fun AppNavigation(repository: FitnessRepository) {
 
     val weightViewModel = remember {
         WeightViewModel(repository)
+    }
+
+    val nutritionViewModel = remember {
+        NutritionViewModel(repository)
     }
 
     NavHost(
@@ -38,6 +44,10 @@ fun AppNavigation(repository: FitnessRepository) {
 
         composable("weight") {
             WeightScreen(navController, weightViewModel)
+        }
+
+        composable("nutrition"){
+            NutritionScreen(navController, nutritionViewModel)
         }
     }
 }

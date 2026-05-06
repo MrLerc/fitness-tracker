@@ -4,15 +4,19 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.example.fitnesstracker.data.WeightEntry
+import com.example.fitnesstracker.data.Workout
 
 @Database(
-    entities = [Workout::class, WeightEntry::class],
-    version = 1
+    entities = [Workout::class, WeightEntry::class, Meal::class],
+    version = 2
 )
 abstract class AppDatabase : RoomDatabase() {
 
     abstract fun workoutDao(): WorkoutDao
     abstract fun weightDao(): WeightDao
+
+    abstract fun mealDao(): MealDao
 
     companion object {
         @Volatile

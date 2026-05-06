@@ -1,6 +1,7 @@
 package com.example.fitnesstracker.data
 
 import androidx.room.*
+import com.example.fitnesstracker.data.Workout
 import kotlinx.coroutines.flow.Flow
 
 @Dao

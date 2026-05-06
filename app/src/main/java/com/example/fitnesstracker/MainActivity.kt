@@ -15,7 +15,8 @@ class MainActivity : ComponentActivity() {
 
         val repository = FitnessRepository(
             database.workoutDao(),
-            database.weightDao()
+            database.weightDao(),
+            database.mealDao()
         )
 
         setContent {
